@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="メディア・リテラシーとフェイクニュースの見極めを体験して学ぶインタラクティブ教材（高校・情報モラル）">
+<title>フェイクニュースを見破れ！｜メディア・リテラシー体験教材</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    margin: 0; color: #263238; background: #f5f7fa; line-height: 1.7;
+  }
+  header { background: #1b3a6b; color: #fff; padding: 2.25rem 1.5rem; text-align: center; }
+  header h1 { margin: 0 0 .5rem; font-size: 1.7rem; }
+  header p { margin: 0; opacity: .92; }
+  .meta { margin-top: .8rem; font-size: .9rem; }
+  .meta span { background: #ffffff26; border-radius: 999px; padding: .15rem .7rem; margin: 0 .2rem; display: inline-block; }
+  main { max-width: 780px; margin: 2rem auto; padding: 0 1rem; }
+  section { background: #fff; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; box-shadow: 0 3px 14px #1a355010; }
+  h2 { margin-top: 0; color: #1b3a6b; font-size: 1.25rem; }
+  h3 { color: #1b3a6b; margin-bottom: .4rem; }
+  .steps { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+  .steps li { background: #eef3fa; border: 1px solid #c9d8ee; border-radius: 999px; padding: .3rem .9rem; font-size: .92rem; font-weight: bold; color: #1b3a6b; }
+  .goal { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 8px; padding: .8rem 1rem; }
+  .post {
+    border: 1px solid #d5dce3; border-radius: 10px; padding: 1rem 1.1rem; margin: 1rem 0; background: #fbfcfe;
+  }
+  .post .who { font-weight: bold; }
+  .post .who small { color: #78909c; font-weight: normal; margin-left: .4rem; }
+  .post .body { margin: .5rem 0; white-space: pre-wrap; }
+  .post .tags { color: #174b93; font-size: .9rem; }
+  .judge { display: flex; gap: .6rem; margin-top: .7rem; flex-wrap: wrap; }
+  button {
+    padding: .6rem 1.1rem; border: none; border-radius: 6px; background: #2455a4; color: #fff;
+    font: inherit; cursor: pointer;
+  }
+  button:hover { background: #173b75; }
+  button.sub { background: #eceff1; color: #263238; }
+  button.sub:hover { background: #dfe5e8; }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #f5ac3b; outline-offset: 2px; }
+  .feedback { margin-top: .8rem; border-radius: 8px; padding: .8rem 1rem; display: none; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: #e8f5e9; border: 1px solid #a5d6a7; }
+  .feedback.ng { background: #fdecea; border: 1px solid #ef9a9a; }
+  .feedback .verdict { font-weight: bold; }
+  .quiz-q { margin: 1.2rem 0; }
+  .quiz-q p { font-weight: bold; margin: 0 0 .5rem; }
+  .quiz-q label { display: block; font-weight: normal; padding: .45rem .7rem; border: 1px solid #d5dce3; border-radius: 6px; margin-bottom: .45rem; cursor: pointer; }
+  .quiz-q label:hover { background: #f2f6fb; }
+  .score { font-size: 1.1rem; font-weight: bold; color: #1b3a6b; }
+  .chips { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .8rem; }
+  .chip { background: #eceff1; color: #263238; border-radius: 999px; }
+  .chip.on { background: #2455a4; color: #fff; }
+  .feed-item { border-left: 4px solid #90a4ae; padding: .4rem .8rem; margin: .5rem 0; background: #f7fafc; }
+  .feed-item.hot { border-left-color: #ef6c00; }
+  .checklist { list-style: none; padding: 0; }
+  .checklist li { padding: .45rem 0; border-bottom: 1px dashed #d5dce3; }
+  .checklist li:last-child { border-bottom: none; }
+  textarea { width: 100%; padding: .6rem; border: 1px solid #9ba8b5; border-radius: 6px; font: inherit; }
+  footer { padding: 1.5rem; text-align: center; color: #586773; }
+  .note { font-size: .9rem; color: #586773; }
+</style>
+</head>
+<body>
+<header>
+  <h1>フェイクニュースを見破れ！</h1>
+  <p>メディア・リテラシーを「体験」して身につける教材</p>
+  <p class="meta"><span>対象：高校生</span><span>教科：情報（情報モラル）</span><span>目安：約20分</span></p>
+</header>
+
+<main>
+  <section aria-labelledby="howto">
+    <h2 id="howto">この教材の進め方</h2>
+    <ol class="steps">
+      <li>STEP 1　学ぶ</li>
+      <li>STEP 2　見極め体験</li>
+      <li>STEP 3　フィルターバブル体験</li>
+      <li>STEP 4　確認問題</li>
+      <li>STEP 5　まとめ</li>
+    </ol>
+    <div class="goal">
+      <strong>学習目標：</strong>メディア・リテラシーの意味を理解し、SNSなどの情報が本物かフェイクかを、発信源や根拠に注目して自分で見極められるようになる。
+    </div>
+    <p class="note">※ この教材に出てくる投稿やニュースは、学習用に作った架空のものです。実在の人物・団体・出来事とは関係ありません。</p>
+  </section>
+
+  <section aria-labelledby="step1">
+    <h2 id="step1">STEP 1　学ぶ：メディア・リテラシーとフェイクニュース</h2>
+    <h3>メディア・リテラシーとは</h3>
+    <p>メディア・リテラシーとは、社会におけるメディアの役割を理解し、多様な形態のメディアにアクセスして、それらを<strong>批判的に思考・分析し、創造的に自己表現する能力</strong>のことです。手に入れた情報を鵜呑みにせず、自分で考え、確認するスキルだと言えます。</p>
+    <h3>フェイクニュースの特徴</h3>
+    <ul>
+      <li>映像や写真つきの情報は、文字だけの情報より信じられやすい。</li>
+      <li>SNSは即時性があり臨場感があるため、フェイクニュースが広まりやすい。</li>
+      <li>個人が発信している情報は、正しいとは限らない。</li>
+      <li>フェイクニュースを偽情報だと気づいていない人は多く、知らないうちに拡散に加担してしまう恐れがある。</li>
+      <li>騙されやすいのは、「自分はだまされない」と安心している人。</li>
+    </ul>
+    <p>では、実際に見極められるか体験してみましょう。</p>
+  </section>
+
+  <section aria-labelledby="step2">
+    <h2 id="step2">STEP 2　見極め体験：この投稿、本物？フェイク？</h2>
+    <p>次の4件の投稿について、「本物だと思う」か「フェイクだと思う」かを選んでください。選ぶと、注目すべきポイントの解説が出ます。発信源・日付・根拠・言葉づかいに注目してみましょう。</p>
+    <div id="posts"></div>
+    <p class="score" id="judge-score" role="status" aria-live="polite"></p>
+  </section>
+
+<section aria-labelledby="step3">
+<h2 id="step3">STEP 3　フィルターバブル体験：あなたのフィード、偏っていませんか？</h2>
+<p>SNSでは、自分の興味に合った情報ばかりが表示され、考えの異なる情報が届きにくくなることがあります。これを<strong>フィルターバブル現象</strong>と言います。気になるテーマを選ぶと、おすすめフィードがどう変わるか見てみましょう。</p>
+<div class="chips" role="group" aria-label="興味のあるテーマ">
+<button type="button" class="chip" data-topic="game">ゲーム</button>
+<button type="button" class="chip" data-topic="sports">スポーツ</button>
+<button type="button" class="chip" data-topic="idol">アイドル</button>
+</div>
+<div id="feed">
+<p class="note">テーマを選ぶと、フィードの例が表示されます。</p>
+</div>
+<p>同じ出来事でも、フィードに流れてくる切り取り方が違うと、受け取る印象は大きく変わります。「自分の見ている情報が世界のすべてではない」と意識することが、フィルターバブルへの対策の第一歩です。</p>
+</section>
+
+<section aria-labelledby="step4">
+<h2 id="step4">STEP 4　確認問題</h2>
+<p>全5問です。答えを選んで「答え合わせ」を押すと、正誤と解説が表示されます。間違えた問題は、解説を読んでから次に進みましょう。</p>
+<form id="quiz"></form>
+<button type="button" id="quiz-check">答え合わせ</button>
+<p class="score" id="quiz-score" role="status" aria-live="polite"></p>
+<div id="quiz-feedback"></div>
+</section>
+
+<section aria-labelledby="step5">
+<h2 id="step5">STEP 5　まとめ：情報を扱う5つのPoint</h2>
+<ul class="checklist">
+<li>☑　情報の発信源はどこか、信頼できるのかを見極める</li>
+<li>☑　複数の情報源で調べて比較する</li>
+<li>☑　正確で役立つ情報を発信するよう心掛ける</li>
+<li>☑　文章や映像で情報を発信し、読み手にどう受け取られるかを意識する</li>
+<li>☑　間違った場合は訂正する勇気を持つ</li>
+</ul>
+<h3>振り返り</h3>
+<p>今日の体験を通して、「これからは情報を○○してから判断しよう」と思ったことを、自分の言葉で書いてみましょう。（この欄は送信されません。授業の振り返り用に手元で使ってください）</p>
+<textarea id="reflection" rows="4" placeholder="例：これからは、拡散する前に発信源と他のメディアの報道を確認してから判断しようと思った。"></textarea>
+</section>
+</main>
+
+<footer><small>フェイクニュースを見破れ！｜メディア・リテラシー体験教材（学習用に作成した架空の投稿を含みます）</small></footer>
+
+<script>
+// ===== STEP 2: 見極め体験 =====
+const posts = [
+{
+who: "ニュース速報まとめ",
+handle: "@news_matome_1234 ・ 2時間前",
+body: "有名アイドルグループが年内で解散決定！！関係者が極秘証言「もう限界だった」…！？詳細はプロフィールのリンクから！拡散希望！！",
+tags: "#拡散希望 #芸能 #速報",
+answer: "fake",
+why: "フェイク（根拠のない投稿）です。発信源は公式メディアではなく個人のまとめアカウントで、「関係者」という曖昧な情報源しか示されていません。「衝撃」「極秘」など感情をあおる言葉と拡散の呼びかけも、フェイクニュースによくある特徴です。他のメディアが報じているか確認しましょう。"
+},
+{
+who: "○○市役所（公式）",
+handle: "@city_official ・ 3時間前",
+body: "明日10時から12時まで、市役所本庁舎で防災訓練を実施します。訓練放送が流れますが、実際の災害ではありません。詳しくは市公式サイトのお知らせページをご覧ください。",
+tags: "#防災 #お知らせ",
+answer: "real",
+why: "本物の可能性が高い投稿です。発信源が自治体の公式アカウントで、内容が具体的（日時・場所・理由）であり、公式サイトで裏付けを取るよう案内しています。断定的に感情をあおる表現もありません。ただし公式を装う偽アカウントも存在するので、普段から認証済みかどうかや公式サイトからのリンクを確認する習慣をつけましょう。"
+},
+{
+who: "健康情報チャンネル",
+handle: "@kenko_info ・ 昨日",
+body: "医者も驚いた！○○を毎日食べるだけで、1週間でマイナス5キロ！あの有名人も実践中らしい…！？試した人の98%が効果を実感！",
+tags: "#ダイエット #健康",
+answer: "fake",
+why: "フェイク（誇張された広告的な投稿）です。「医者も驚いた」「98%が実感」など、出典のない数字や権威づけが使われています。「有名人も実践中らしい」と伝聞でごまかしている点も要注意です。健康情報は特に、公的機関や医療機関の情報で確かめましょう。"
+},
+{
+who: "全国紙ニュース（公式）",
+handle: "@national_news ・ 5時間前",
+body: "気象庁は、大型の台風が今週末に本州へ接近するおそれがあると発表しました。今後の進路予報に注意し、早めの備えを呼びかけています。詳細は記事本文および気象庁のサイトで確認できます。",
+tags: "#気象 #台風",
+answer: "real",
+why: "本物の可能性が高い投稿です。情報の一次ソース（気象庁の発表）が明示され、全国紙の公式アカウントが「おそれがある」と断定を避けた表現で伝えています。元の発表を自分でも確認できる形になっているのが、信頼できる情報発信の特徴です。"
+}
+];
+
+const postsEl = document.getElementById('posts');
+let judgeDone = 0, judgeCorrect = 0;
+
+posts.forEach((p, i) => {
+const div = document.createElement('div');
+div.className = 'post';
+div.innerHTML =
+'<p class="who">' + p.who + '<small>' + p.handle + '</small></p>' +
+'<p class="body"></p>' +
+'<p class="tags">' + p.tags + '</p>' +
+'<div class="judge">' +
+'<button type="button" data-j="real">本物だと思う</button>' +
+'<button type="button" data-j="fake" class="sub">フェイクだと思う</button>' +
+'</div>' +
+'<div class="feedback" role="status"></div>';
+div.querySelector('.body').textContent = p.body;
+const fb = div.querySelector('.feedback');
+div.querySelectorAll('button[data-j]').forEach(btn => {
+btn.addEventListener('click', () => {
+const picked = btn.getAttribute('data-j');
+const correct = picked === p.answer;
+judgeDone++;
+if (correct) judgeCorrect++;
+div.querySelectorAll('button[data-j]').forEach(b => b.disabled = true);
+fb.className = 'feedback show ' + (correct? 'ok': 'ng');
+fb.innerHTML = '<span class="verdict">' + (correct? '◎ 正解！': '× 残念…') + '</span> ' + p.why;
+document.getElementById('judge-score').textContent =
+judgeDone === posts.length
+? '結果：' + posts.length + '件中 ' + judgeCorrect + '件 正解でした。「自分はだまされない」と思う人ほど危ない、というのが今日のポイントです。'
+: '判定済み：' + judgeDone + ' / ' + posts.length + ' 件';
+});
+});
+postsEl.appendChild(div);
+});
+
+// ===== STEP 3: フィルターバブル体験 =====
+const feeds = {
+game: [
+{ t: '新作RPGの発売日が決定！予約受付スタート', hot: true},
+{ t: 'プロゲーマーが語る上達のコツ5選', hot: false},
+{ t: 'ゲーム実況の切り抜き動画が100万再生', hot: false},
+{ t: '（表示されにくい例）地域の防災訓練のお知らせ', hot: false}
+],
+sports: [
+{ t: '昨夜の試合ハイライト！劇的な逆転ゴール', hot: true},
+{ t: '注目選手の移籍報道まとめ', hot: false},
+{ t: '来月の大会チケット先行抽選が開始', hot: false},
+{ t: '（表示されにくい例）選挙の投票所案内', hot: false}
+],
+idol: [
+{ t: '推しグループの新曲MVが公開！', hot: true},
+{ t: 'ファンイベントの参加レポートが話題', hot: false},
+{ t: 'メンバーのSNS投稿まとめ', hot: false},
+{ t: '（表示されにくい例）物価や税制のニュース解説', hot: false}
+]
+};
+const feedEl = document.getElementById('feed');
+document.querySelectorAll('.chip').forEach(chip => {
+chip.addEventListener('click', () => {
+document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+chip.classList.add('on');
+const items = feeds[chip.getAttribute('data-topic')];
+feedEl.innerHTML = items.map(it =>
+'<div class="feed-item' + (it.hot? ' hot': '') + '">' + (it.hot? '🔥 ': '') + it.t + '</div>'
+).join('') + '<p class="note">興味のある話題ばかりが並び、生活や社会に関する情報は後回しになっています。これがフィルターバブルのイメージです。</p>';
+});
+});
+
+// ===== STEP 4: 確認問題 =====
+const quiz = [
+{
+q: 'Q1. メディア・リテラシーの説明として最も適切なものはどれ？',
+choices: [
+'メディアの情報をできるだけ速く集める能力',
+'メディアを批判的に思考・分析し、創造的に自己表現する能力',
+'SNSのフォロワーを増やす能力'
+],
+answer: 1,
+why: 'メディア・リテラシーとは、社会におけるメディアの役割を理解し、多様なメディアにアクセスして、それらを批判的に思考・分析し、創造的に自己表現する能力のことです。「速さ」や「人気」を競うものではありません。'
+},
+{
+q: 'Q2. SNSで驚きのニュースを見たとき、拡散する前にまずすべきことは？',
+choices: [
+'友達に早く知らせるためにすぐシェアする',
+'発信源が信頼できるか確認し、他の情報源でも報じられているか調べる',
+'コメント欄の反応を見て判断する'
+],
+answer: 1,
+why: '拡散する前に、発信源の確認と複数の情報源での比較が基本です。コメント欄の多数意見は根拠にはなりませんし、誤った情報の拡散に加担すると、自分がフェイクニュースを広めた側になってしまいます。'
+},
+{
+q: 'Q3. フェイクニュースに騙されやすいのは、どのような人だと言われている？',
+choices: [
+'SNSをあまり使わない人',
+'「自分はだまされない」と安心している人',
+'ニュースをよく見る人'
+],
+answer: 1,
+why: '「自分は大丈夫」という油断が、確認を怠る原因になります。普段から情報を見る人でも、発信源や根拠を確認する習慣がなければ騙される可能性はあります。'
+},
+{
+q: 'Q4. フィルターバブル現象の説明として正しいものはどれ？',
+choices: [
+'SNSの画面に泡のようなエフェクトが出る現象',
+'自分の興味に合った情報ばかり表示され、異なる考えに触れにくくなる現象',
+'フェイクニュースが自動で削除される仕組み'
+],
+answer: 1,
+why: 'フィルターバブルとは、アルゴリズムによって自分の興味・関心に合った情報ばかりが表示され、考えの異なる情報が届きにくくなる現象です。対策は、あえて異なる情報源にも触れる意識を持つことです。'
+},
+{
+q: 'Q5. 自分が発信した情報が間違っていたと分かったとき、望ましい行動は？',
+choices: [
+'こっそり削除して何も言わない',
+'訂正する勇気を持ち、正しい情報を改めて発信する',
+'誰かが指摘するまでそのままにしておく'
+],
+answer: 1,
+why: '正確な情報発信を心掛けるとともに、間違った場合は訂正する勇気を持つことが大切です。削除だけでは、すでに拡散した誤情報を止められません。'
+}
+];
+
+const quizEl = document.getElementById('quiz');
+quiz.forEach((item, qi) => {
+const div = document.createElement('div');
+div.className = 'quiz-q';
+const p = document.createElement('p');
+p.textContent = item.q;
+div.appendChild(p);
+item.choices.forEach((c, ci) => {
+const label = document.createElement('label');
+const input = document.createElement('input');
+input.type = 'radio';
+input.name = 'q' + qi;
+input.value = ci;
+label.appendChild(input);
+label.appendChild(document.createTextNode(' ' + c));
+div.appendChild(label);
+});
+quizEl.appendChild(div);
+});
+
+document.getElementById('quiz-check').addEventListener('click', () => {
+let score = 0;
+const fb = document.getElementById('quiz-feedback');
+fb.innerHTML = '';
+quiz.forEach((item, qi) => {
+const picked = quizEl.querySelector('input[name="q' + qi + '"]:checked');
+const div = document.createElement('div');
+div.className = 'feedback show ';
+if (!picked) {
+div.className += 'ng';
+div.innerHTML = '<span class="verdict">Q' + (qi + 1) + '：未回答</span> ' + item.why;
+} else if (Number(picked.value) === item.answer) {
+score++;
+div.className += 'ok';
+div.innerHTML = '<span class="verdict">Q' + (qi + 1) + '：◎ 正解</span> ' + item.why;
+} else {
+div.className += 'ng';
+div.innerHTML = '<span class="verdict">Q' + (qi + 1) + '：× 不正解</span> ' + item.why;
+}
+fb.appendChild(div);
+});
+document.getElementById('quiz-score').textContent =
+'結果：' + quiz.length + '問中 ' + score + '問 正解' +
+(score === quiz.length? '！全問正解です。この調子で「確認してから判断」を続けましょう。': '。間違えた問題は解説を読み直してから、STEP 5へ進みましょう。');
+});
+</script>
+</body>
+</html>
